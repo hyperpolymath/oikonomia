@@ -9,7 +9,7 @@ The following files in `.machine_readable/descriptiles/` contain structured proj
 > `.a2ml` is itself being retired in favour of repo-deed clauses
 > (rsr-template-repo#209). The rule for agents: **do not create new `.a2ml`
 > files**, and do not delete the ones below — they retire in the commit that
-> mints this repo's `oikos-economics-accounting-dsl_chora.deed`, which has not
+> mints this repo's `oikonomia_chora.deed`, which has not
 > happened. Deleting state before the replacement exists leaves the repo with no
 > machine-readable state at all.
 
@@ -51,9 +51,9 @@ must not be one.
 > **Scope (corrected 2026-10-10, issue #109).** This repository is **one** product: the
 > **Oikos DSL**, in **Rust**, as four workspace crates (`oikos-syntax`, `oikos-parser`,
 > `oikos-desugar`, `oikos-check`). There is no `bot-integration-affine/` and no
-> `analyzers/` directory here — those lines of this file described OikosBot, which
+> `analyzers/` directory here — those lines of this file described Paretobot, which
 > was extracted to
-> https://github.com/hyperpolymath/oikosbot[`hyperpolymath/oikosbot`] in the
+> https://github.com/hyperpolymath/paretobot[`hyperpolymath/paretobot`] in the
 > 2026-05-28 legacy-shutoff (oikos#41). Read that repository's own `CLAUDE.md`
 > before touching AffineScript or the ReScript→AffineScript port; do not act on
 > bot rules from here.
@@ -66,7 +66,7 @@ must not be one.
 | Language/Tool | Use Case | Notes |
 |---------------|----------|-------|
 | **Rust** | Oikos DSL compiler crates | Repo root; performance-critical |
-| **AffineScript** (`.affine`) | *not in this repo* — OikosBot (`hyperpolymath/oikosbot`) | Listed so an agent does not re-add it here |
+| **AffineScript** (`.affine`) | *not in this repo* — Paretobot (`hyperpolymath/paretobot`) | Listed so an agent does not re-add it here |
 | **Haskell** | *not in this repo* | Same reason |
 | **Bun** | JS runtime & package management (tier 1) | Default for all new work. Runs compiled ESM/JS directly — no bundler step. Uses an npm-compatible `package.json` plus `bun.lock` — both are expected, not anti-patterns. |
 | **Tauri 2.0+** | Mobile apps (iOS/Android) | Rust backend + web UI |
@@ -83,7 +83,7 @@ must not be one.
 
 | Banned | Replacement |
 |--------|-------------|
-| TypeScript | AffineScript (for OikosBot) / Rust (for DSL) |
+| TypeScript | AffineScript (for Paretobot) / Rust (for DSL) |
 | **ReScript** (new files) | **AffineScript** — the legacy `bot-integration/` ReScript was removed 2026-05-28 (oikos#41) |
 | JavaScript (new files) | AffineScript |
 | Deno | Bun |
@@ -109,7 +109,7 @@ Both are FOSS with independent governance (no Big Tech).
 ### Enforcement Rules
 
 1. **No new TypeScript files** - This repo is Rust; write new code in Rust
-2. **No new ReScript files** - Retired 2026-05-28 (oikos#41). The AffineScript port lives in the separate `hyperpolymath/oikosbot` repository, not here
+2. **No new ReScript files** - Retired 2026-05-28 (oikos#41). The AffineScript port lives in the separate `hyperpolymath/paretobot` repository, not here
 3. **JS runtime, if any, is Bun** (`package.json` + `bun.lock`). There is no JS in this repo today
 4. **`bun install --production` for production deps** - resolved from `package.json`, pinned via `bun.lock`
 5. **No Go code** - Use Rust instead

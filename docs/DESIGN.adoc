@@ -207,8 +207,8 @@ audience or tooling benefit.
 
 Oikos follows the estate standard: *GitHub-primary*.
 
-* Canonical remote: `https://github.com/hyperpolymath/oikos-economics-accounting-dsl`
-* GitLab (`https://gitlab.com/hyperpolymath/oikos-economics-accounting-dsl`) is a downstream mirror,
+* Canonical remote: `https://github.com/hyperpolymath/oikonomia`
+* GitLab (`https://gitlab.com/hyperpolymath/oikonomia`) is a downstream mirror,
   populated by the estate hub-and-spoke mirror system.
 * CI/CD will use GitHub Actions (`.github/workflows/`) rather than
   `.gitlab-ci.yml`; the existing `.gitlab-ci.yml` scaffold can be removed

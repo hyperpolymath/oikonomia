@@ -12,7 +12,7 @@ sceptical developers.
 
 [quote, README.adoc]
 ____
-Oikos provides a surface language for stock-flow consistent (SFC)
+Oikonomia provides a surface language for stock-flow consistent (SFC)
 macroeconomic models in the tradition of Godley & Lavoie (2007).
 It desugars into Ephapax, inheriting its linear types, Tofte–Talpin regions,
 and typestate.

@@ -156,8 +156,8 @@ The owner merged all of them.
 | merged
 | `mise_to_a2ml.py` deleted. It was dead. The owner merged it on 2026-12-04.
 
-| oikos-economics-accounting-dsl
-| https://github.com/hyperpolymath/oikos-economics-accounting-dsl/pull/122[#122]
+| oikonomia
+| https://github.com/hyperpolymath/oikonomia/pull/122[#122]
 | merged
 | `test_lock_sync.py` replaced by `test_lock_sync.sh`. The owner merged it on 2026-12-04, after merging `main` in.
 

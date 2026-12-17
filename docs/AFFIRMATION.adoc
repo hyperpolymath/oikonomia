@@ -27,7 +27,7 @@ claim of infallibility. It is not the README and not the EXPLAINME:
 counts and verdicts below describe the tree at commit `907e10e` and are not
 edited afterwards, that being the point of the file. Since the stamp, the
 repository root was realigned to the RSR allowlist
-(https://github.com/hyperpolymath/oikos-economics-accounting-dsl/issues/109[issue
+(https://github.com/hyperpolymath/oikonomia/issues/109[issue
 #109], ruling D186): this file moved from `AFFIRMATION.adoc` to
 `docs/AFFIRMATION.adoc`, and `EXPLAINME.adoc`, `GOVERNANCE.adoc`,
 `MAINTAINERS.adoc`, `PALIMPSEST.adoc`, `ARCHITECTURE.adoc` and `spec/SPEC.adoc`
@@ -92,7 +92,7 @@ without defensiveness. The goal is a corrected record, not a won argument.
 
 [cols="1,3"]
 |===
-| *Repo*        | `hyperpolymath/oikos` — the Oikos DSL (a Rust compiler for stock-flow-consistent macro models). _NB this repo also hosts the separate **OikosBot** product under `bot-integration-affine/`; this affirmation is about the **DSL**._
+| *Repo*        | `hyperpolymath/oikos` — the Oikos DSL (a Rust compiler for stock-flow-consistent macro models). _NB this repo also hosts the separate **Paretobot** product under `bot-integration-affine/`; this affirmation is about the **DSL**._
 | *Branch*      | `claude/ecstatic-wright-OBEvx`
 | *Commit (HEAD)* | `907e10e1b58d715dc76be1201679c33ab150869c`
 | *Permalink*   | https://github.com/hyperpolymath/oikos/tree/907e10e1b58d715dc76be1201679c33ab150869c
@@ -127,7 +127,7 @@ to find out.
   *desugar-to-Ephapax* lowering and any check that consumes the desugared IR.
 * *`.machine_readable/descriptiles/STATE.a2ml`* — reports `version 0.1.0-dev`,
   `completion-percentage 30`, `maturity alpha`, last-updated 2026-05-28, and is
-  weighted toward the OikosBot product. For the DSL specifically, the check + parse
+  weighted toward the Paretobot product. For the DSL specifically, the check + parse
   layers are more mature than 30% suggests; desugar is the gating blocker.
 * *`docs/status/STATUS-2026-06-19.adoc`* (new) — the musts/intends/wishes table
   this affirmation is the receipt for.
@@ -182,9 +182,9 @@ behave as written on the test inputs*. They do NOT prove:
 === Known-incomplete but honestly fenced
 
 * *`oikos-desugar` is a stub.* Stated plainly, not green-washed.
-* *OikosBot is a different product.* The `bot-integration-affine/` AffineScript port
+* *Paretobot is a different product.* The `bot-integration-affine/` AffineScript port
   is in-flight and is NOT covered by this affirmation; it has its own status in
-  `STATE.a2ml` / `ARCHITECTURE.md`. Do not read the DSL's green tests as OikosBot's.
+  `STATE.a2ml` / `ARCHITECTURE.md`. Do not read the DSL's green tests as Paretobot's.
 * *GitHub Actions budget.* Per `STATE.a2ml`, required-checks gates are intermittently
   blocked on Actions budget; PRs in this estate are sometimes admin-merged. That is
   an operational note, not a claim about code quality.

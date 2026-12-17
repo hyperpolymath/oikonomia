@@ -5,7 +5,7 @@ SPDX-FileCopyrightText: 2024-2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 
 # Security Policy
 
-This is the single security policy for `oikos-economics-accounting-dsl` (the
+This is the single security policy for `oikonomia` (the
 Oikos stock-flow consistent economics DSL). It follows *Rhodium Standard Repo
 (RSR)* principles: reversibility, attestation, and a minimal attack surface.
 
@@ -32,7 +32,7 @@ commits. Severity triage assumes a moving `main`.
 discussions, no PR review comments).
 
 1. **GitHub private security advisory** — preferred, for traceability:
-   <https://github.com/hyperpolymath/oikos-economics-accounting-dsl/security/advisories/new>
+   <https://github.com/hyperpolymath/oikonomia/security/advisories/new>
 2. **Email** — `security@hyperpolymath.org` (for urgent or sensitive
    disclosures; state the repository name in the subject line).
 

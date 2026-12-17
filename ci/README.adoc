@@ -26,7 +26,7 @@ silently stops running* — no pipeline, no error, no red X:
 * Set it to `ci/.gitlab-ci.yml`
 
 The file moved on 2026-10-10 as part of the root-shape alignment in
-https://github.com/hyperpolymath/oikos-economics-accounting-dsl/issues/109[issue #109]
+https://github.com/hyperpolymath/oikonomia/issues/109[issue #109]
 (ruling D186: align to the `rsr-template-repo` allowlist). The move is
 recorded here rather than only in the commit message because the setting is
 invisible to every check this repository can run: no gate in this repo can

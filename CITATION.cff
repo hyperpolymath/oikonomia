@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use the Oikos DSL in your work, please cite the software as below."
+message: "If you use the Oikonomia DSL in your work, please cite the software as below."
 type: software
-title: "Oikos: a typed DSL for stock-flow consistent macroeconomic modelling"
+title: "Oikonomia: a typed DSL for stock-flow consistent macroeconomic modelling"
 authors:
   - family-names: "Jewell"
     given-names: "Jonathan D. A."
     email: "j.d.a.jewell@open.ac.uk"
-repository-code: "https://github.com/hyperpolymath/oikos-economics-accounting-dsl"
-url: "https://hyperpolymath.github.io/oikos-economics-accounting-dsl/"
+repository-code: "https://github.com/hyperpolymath/oikonomia"
+url: "https://hyperpolymath.github.io/oikonomia/"
 license: MPL-2.0
 # `version` and `date-released` are deliberately absent: the crate versions in
 # Cargo.toml are still `0.1.0-dev` and nothing has been tagged. CFF makes both

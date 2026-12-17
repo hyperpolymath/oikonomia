@@ -9,7 +9,7 @@ v0.1.0-dev
 :icons: font
 :source-highlighter: rouge
 
-image:https://img.shields.io/badge/OpenSSF-Best_Practices-green?logo=opensourcesecurity[OpenSSF Best Practices,link="https://www.bestpractices.dev/en/projects/new?repo_url=https://github.com/hyperpolymath/oikos-economics-accounting-dsl"]
+image:https://img.shields.io/badge/OpenSSF-Best_Practices-green?logo=opensourcesecurity[OpenSSF Best Practices,link="https://www.bestpractices.dev/en/projects/new?repo_url=https://github.com/hyperpolymath/oikonomia"]
 image:https://img.shields.io/badge/License-MPL_2.0-blue.svg[License: MPL-2.0,link="https://opensource.org/licenses/MPL-2.0"]
 image:https://api.thegreenwebfoundation.org/greencheckimage/github.com[Green Web,link="https://www.thegreenwebfoundation.org/green-web-check/?url=github.com"]
 
@@ -17,12 +17,12 @@ image:https://api.thegreenwebfoundation.org/greencheckimage/github.com[Green Web
 
 [NOTE]
 ====
-This repository is only the Oikos DSL. OikosBot, the code-analysis GitHub App
+This repository is only the Oikonomia DSL. Paretobot, the code-analysis GitHub App
 that used to live beside the DSL, now lives in
-https://github.com/hyperpolymath/oikosbot[`hyperpolymath/oikosbot`].
+https://github.com/hyperpolymath/paretobot[`hyperpolymath/paretobot`].
 ====
 
-Oikos provides a surface language for
+Oikonomia provides a surface language for
 https://en.wikipedia.org/wiki/Stock-flow_consistent_model[stock-flow consistent (SFC)]
 macroeconomic models in the tradition of Godley & Lavoie (2007).
 It desugars into https://github.com/hyperpolymath/ephapax[Ephapax], inheriting
@@ -48,7 +48,7 @@ See link:docs/DESIGN.adoc[DESIGN.adoc] for the full architectural decision log
 and link:docs/ROADMAP.adoc[ROADMAP.adoc] for the planned milestones. The
 evidence-for-claims map is link:docs/EXPLAINME.adoc[docs/EXPLAINME.adoc].
 
-== What Oikos gives you
+== What Oikonomia gives you
 
 [cols="1,2"]
 |===
@@ -125,7 +125,7 @@ just all     # fmt + check + build + test
 == Repository structure
 
 ----
-oikos-economics-accounting-dsl/
+oikonomia/
 ├── oikos-syntax/     # AST: stocks, flows, sectors, Godley matrix, instruments
 ├── oikos-parser/     # Logos lexer + Chumsky parser → oikos-syntax::Model
 ├── oikos-desugar/    # Desugaring pass → Ephapax IR  (blocked: see below)
@@ -217,4 +217,4 @@ on 2026-05-22.  See <<DR-010>> in `docs/DESIGN.adoc` for the rationale.)
 
 == Rename note (17/12/2026)
 
-This DSL is being renamed *Oikonomia* (repository rename from `oikos-economics-accounting-dsl` to `oikonomia` pending maintainer action in GitHub Settings; GitHub will redirect the old URL). The companion bot formerly called OikosBot is being renamed *Paretobot*. Optimality and opportunity cost, not profit as bottom line, are the logic.
+This DSL is being renamed *Oikonomia* (repository rename from `oikonomia` to `oikonomia` pending maintainer action in GitHub Settings; GitHub will redirect the old URL). The companion bot formerly called Paretobot is being renamed *Paretobot*. Optimality and opportunity cost, not profit as bottom line, are the logic.
