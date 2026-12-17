@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
-= Oikos Economics Accounting DSL
+= Oikonomia
 Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 v0.1.0-dev
 :toc: macro
@@ -213,3 +213,8 @@ on 2026-05-22.  See <<DR-010>> in `docs/DESIGN.adoc` for the rationale.)
 * Godley, W.A.H. & Lavoie, M. (2007). _Monetary Economics_. Palgrave Macmillan.
 * Godley, W.A.H. & Lavoie, M. (2012). _Monetary Economics_, 2nd ed.
 * Ephapax: https://github.com/hyperpolymath/ephapax
+
+
+== Rename note (17/12/2026)
+
+This DSL is being renamed *Oikonomia* (repository rename from `oikos-economics-accounting-dsl` to `oikonomia` pending maintainer action in GitHub Settings; GitHub will redirect the old URL). The companion bot formerly called OikosBot is being renamed *Paretobot*. Optimality and opportunity cost, not profit as bottom line, are the logic.
