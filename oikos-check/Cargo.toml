@@ -17,5 +17,8 @@ oikos-desugar.workspace  = true
 thiserror.workspace      = true
 smol_str.workspace       = true
 
+[dev-dependencies]
+oikos-parser.workspace   = true
+
 # Ephapax type checker — uncomment once ephapax-typing is stable.
 # ephapax-typing.workspace = true

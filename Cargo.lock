@@ -124,6 +124,7 @@ name = "oikos-check"
 version = "0.1.0"
 dependencies = [
  "oikos-desugar",
+ "oikos-parser",
  "oikos-syntax",
  "smol_str",
  "thiserror",

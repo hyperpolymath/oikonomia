@@ -325,14 +325,38 @@ fn godley_block<'src>() -> impl Parser<'src, &'src [Token], GodleyMatrix, Extra<
 
 // ── Expressions ───────────────────────────────────────────────────────────────
 
+/// Parse a monetary amount expression:
+///
+/// - `2_500.00 GBP`            → [`MoneyExpr::Literal`]
+/// - `balance(deposits)`       → [`MoneyExpr::Balance`]
+/// - `fraction(0.20, wages)`   → [`MoneyExpr::Fraction`]
 fn money_expr<'src>() -> impl Parser<'src, &'src [Token], MoneyExpr, Extra<'src>> + Clone {
-    number().then(currency()).map(|(amount, currency)| {
+    let balance = just(Token::KwBalance)
+        .ignore_then(account_ref().delimited_by(just(Token::LParen), just(Token::RParen)))
+        .map(MoneyExpr::Balance);
+
+    let fraction = just(Token::KwFraction)
+        .ignore_then(
+            number()
+                .then_ignore(just(Token::Comma))
+                .then(account_ref())
+                .delimited_by(just(Token::LParen), just(Token::RParen)),
+        )
+        .map(|(ratio, account)| MoneyExpr::Fraction {
+            ratio,
+            account,
+            span: syn(),
+        });
+
+    let literal = number().then(currency()).map(|(amount, currency)| {
         MoneyExpr::Literal(MoneyLiteral {
             amount,
             currency,
             span: syn(),
         })
-    })
+    });
+
+    choice((balance, fraction, literal))
 }
 
 /// `transfer wages → deposits { amount: 2_500.00 GBP  description: "..." }`

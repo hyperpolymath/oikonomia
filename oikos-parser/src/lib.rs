@@ -14,8 +14,9 @@
 //!
 //! # Implemented constructs
 //!
-//! `period`, `account`, `sector`, `godley`, `transfer`, `close`, `model`.
-//! Stubs remain for `instrument`, `rate`, and `convert`.
+//! `model`, `period`, `account`, `sector`, `instrument`, `rate`, `godley`,
+//! `transfer`, `convert`, `close`, and all [`oikos_syntax::expr::MoneyExpr`]
+//! forms (`literal`, `balance(account)`, `fraction(ratio, account)`).
 
 pub mod error;
 pub mod lexer;
