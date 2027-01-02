@@ -301,6 +301,78 @@ fn transfer_amount_preserved() {
     assert_eq!(lit.currency.code.as_str(), "GBP");
 }
 
+#[test]
+fn transfer_with_balance_amount_parsed() {
+    let src = r#"
+        model M (period: P) {
+            godley { | Account | }
+            transfer wages → deposits { amount: balance(wages) }
+        }
+    "#;
+    let m = parse_ok(src);
+    let oikos_syntax::expr::Expr::Transfer(t) = &m.body[0] else {
+        panic!("expected Transfer");
+    };
+    let oikos_syntax::expr::MoneyExpr::Balance(aref) = &t.amount else {
+        panic!("expected Balance");
+    };
+    assert_eq!(aref.name.as_str(), "wages");
+}
+
+#[test]
+fn transfer_with_fraction_amount_parsed() {
+    let src = r#"
+        model M (period: P) {
+            godley { | Account | }
+            transfer wages → taxes {
+                amount:      fraction(0.20, wages)
+                description: "20% income tax"
+            }
+        }
+    "#;
+    let m = parse_ok(src);
+    let oikos_syntax::expr::Expr::Transfer(t) = &m.body[0] else {
+        panic!("expected Transfer");
+    };
+    let oikos_syntax::expr::MoneyExpr::Fraction { ratio, account, .. } = &t.amount else {
+        panic!("expected Fraction");
+    };
+    assert_eq!(ratio.as_str(), "0.20");
+    assert_eq!(account.name.as_str(), "wages");
+    assert_eq!(t.description.as_deref(), Some("20% income tax"));
+}
+
+#[test]
+fn convert_with_balance_and_fraction_parsed() {
+    let src = r#"
+        model M (period: P) {
+            godley { | Account | }
+            rate GBP_USD : GBP → USD 1.2650 on 2025-12-31
+            convert balance(gbp_reserve) via GBP_USD into usd_reserve
+            convert fraction(0.25, gbp_reserve) via GBP_USD into usd_reserve
+        }
+    "#;
+    let m = parse_ok(src);
+    assert_eq!(m.body.len(), 2);
+
+    let oikos_syntax::expr::Expr::FxConversion(fx1) = &m.body[0] else {
+        panic!("expected FxConversion");
+    };
+    assert!(matches!(
+        &fx1.amount,
+        oikos_syntax::expr::MoneyExpr::Balance(aref) if aref.name.as_str() == "gbp_reserve"
+    ));
+
+    let oikos_syntax::expr::Expr::FxConversion(fx2) = &m.body[1] else {
+        panic!("expected FxConversion");
+    };
+    assert!(matches!(
+        &fx2.amount,
+        oikos_syntax::expr::MoneyExpr::Fraction { ratio, account, .. }
+            if ratio.as_str() == "0.25" && account.name.as_str() == "gbp_reserve"
+    ));
+}
+
 // ── Close expressions ─────────────────────────────────────────────────────────
 
 #[test]

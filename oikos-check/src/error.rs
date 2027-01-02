@@ -93,6 +93,59 @@ pub enum CheckError {
         span: Span,
     },
 
+    /// The source amount in an FX conversion does not match the FX rate's source currency.
+    #[error(
+        "FX conversion via `{rate}` expects source currency `{expected_currency}`, \
+         got `{actual_currency}`"
+    )]
+    FxSourceCurrencyMismatch {
+        rate: String,
+        expected_currency: String,
+        actual_currency: String,
+        span: Span,
+    },
+
+    /// The destination account currency in an FX conversion does not match the FX rate's target currency.
+    #[error(
+        "FX conversion via `{rate}` produces `{expected_currency}`, \
+         but destination account `{destination}` is denominated in `{actual_currency}`"
+    )]
+    FxDestinationCurrencyMismatch {
+        rate: String,
+        destination: String,
+        expected_currency: String,
+        actual_currency: String,
+        span: Span,
+    },
+
+    /// A `fraction(ratio, account)` ratio lies outside `[0, 1]`.
+    #[error("invalid fraction `{ratio}`: ratio must be a decimal between 0 and 1 inclusive")]
+    InvalidFraction { ratio: String, span: Span },
+
+    // ── Temporal / period checks ──────────────────────────────────────────────
+    /// A period declaration has a start date that does not precede its end date.
+    #[error("invalid period `{period}`: start date `{from}` must precede end date `{to}`")]
+    InvalidPeriodRange {
+        period: String,
+        from: String,
+        to: String,
+        span: Span,
+    },
+
+    /// A `close` expression names the same period for both source and target.
+    #[error("invalid close of `{account}`: cannot close period `{period}` into itself")]
+    SamePeriodClose {
+        account: String,
+        period: String,
+        span: Span,
+    },
+
+    /// A `close` expression targets a `Flow` account rather than a `Stock` account.
+    #[error(
+        "invalid close of flow account `{account}`: only Stock accounts carry across period boundaries"
+    )]
+    FlowAccountClosed { account: String, span: Span },
+
     /// Generic dimension mismatch (used by the Ephapax desugar pass).
     #[error("dimension mismatch: cannot combine `{lhs}` and `{rhs}`")]
     DimensionMismatch {

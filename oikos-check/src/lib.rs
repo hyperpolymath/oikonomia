@@ -11,20 +11,22 @@
 //!   └─▶ oikos_check::check_model()
 //!         ├─▶ Phase 1: symbol table + duplicate-name detection  (resolve)
 //!         ├─▶ Phase 2: cross-reference resolution               (cross_ref)
-//!         ├─▶ Phase 3: currency-dimension compatibility         (currency_check)
-//!         ├─▶ Phase 4: Godley column-sum invariant              (godley_check)
-//!         ├─▶ Phase 5: instrument typestate reachability        (instrument_check)
-//!         └─▶ Phase 6: desugar → Ephapax type checking  ← blocked on Ephapax parser
+//!         ├─▶ Phase 3: currency, FX, and fraction-bound checks  (currency_check)
+//!         ├─▶ Phase 4: period date-order and close semantics    (period_check)
+//!         ├─▶ Phase 5: Godley column-sum invariant              (godley_check)
+//!         ├─▶ Phase 6: instrument typestate reachability        (instrument_check)
+//!         └─▶ Phase 7: desugar → Ephapax type checking  ← pending oikos-desugar
 //! ```
 //!
-//! Phases 1–5 run entirely on the `oikos_syntax::Model` AST without
-//! desugaring.  Phase 6 is stubbed until `ephapax-typing` ships.
+//! Phases 1–6 run entirely on the `oikos_syntax::Model` AST without
+//! desugaring.  Phase 7 is stubbed until `oikos-desugar` lowering lands.
 
 pub mod cross_ref;
 pub mod currency_check;
 pub mod error;
 pub mod godley_check;
 pub mod instrument_check;
+pub mod period_check;
 pub mod resolve;
 
 pub use error::CheckError;
@@ -45,15 +47,18 @@ pub fn check_model(model: &Model) -> Result<(), Vec<CheckError>> {
     // Phase 2 — cross-reference resolution.
     errors.extend(cross_ref::check(model, &symbols));
 
-    // Phase 3 — currency-dimension compatibility.
+    // Phase 3 — currency, FX conversion, and fraction-bound checks.
     errors.extend(currency_check::check(model, &symbols));
 
-    // Phase 4 — Godley column-sum invariant.
+    // Phase 4 — period date-order and Stock/Flow close semantics.
+    errors.extend(period_check::check(model, &symbols));
+
+    // Phase 5 — Godley column-sum invariant.
     if let Err(godley_errors) = godley_check::check(model) {
         errors.extend(godley_errors);
     }
 
-    // Phase 5 — instrument typestate reachability.
+    // Phase 6 — instrument typestate reachability.
     if let Err(inst_errors) = instrument_check::check(model) {
         errors.extend(inst_errors);
     }
